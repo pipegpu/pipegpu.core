@@ -61,6 +61,7 @@ type FrameStageFormat =
 type PropertyFormat =
     | 'none'
     | 'computeDispatch'
+    | 'computeIndirectDispatch'
     | 'drawCount'
     | 'drawIndexedStorage'
     | 'drawIndexed'

@@ -23,6 +23,11 @@ const parseComputeDispatch = (
                     pEncoder.dispatchWorkgroups(opts.dispatch.getGroupX(), opts.dispatch.getGroupY(), opts.dispatch.getGroupZ());
                 };
             }
+        case 'computeIndirectDispatch': {
+            return (pEncoder: GPUComputePassEncoder, _cEncoder: GPUCommandEncoder): void => {
+                pEncoder.dispatchWorkgroupsIndirect(opts.dispatch.getIndirectBuffer()?.getGpuBuffer()!, opts.dispatch.getIndirectOffset());
+            };
+        }
         default:
             {
                 throw new Error(`[E][parseComputeDispatch] ${opts.debugLabel} unsupport render dispatch type:${t} in 'ComputeLetDesc'`)
