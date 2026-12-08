@@ -95,14 +95,13 @@ class Context {
         this.supportedFeatures = this.adapter!.features;
         (this.requestFeatures || []).forEach(featureName => {
             if (!this.supportedFeatures.has(featureName)) {
-                console.warn(`[E][Context][init] init context failed. unsupported feature: ${featureName}`);
+                console.warn(`[W][Context][init] ignore ${featureName} while request device.`);
             }
             else {
                 compatibleFeatures.push(featureName);
             }
         });
-        // issue 1
-        // https://github.com/KIWI-ST/pipegpu/issues/1
+        // issue 1:https://github.com/pipegpu/pipegpu.core/issues/1
         // https://www.w3.org/TR/webgpu/#limits
         this.device = await this.adapter?.requestDevice({
             requiredFeatures: (compatibleFeatures || []) as any,
