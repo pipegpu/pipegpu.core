@@ -4,14 +4,13 @@ import { StorageBuffer } from "../../res/buffer/StorageBuffer";
 import { BaseProperty } from "../BaseProperty";
 
 /**
- * 
- * support dynmaic max draw count.
+ * @description
+ * Support dynamic max draw count.
  * - max draw count
  * @example
  * const maxDrawCountHandler = ():number => {
  *   return 0;
  * }
- * 
  */
 type MaxDrawCountHandle = { (): number; }
 
@@ -174,9 +173,11 @@ class RenderProperty extends BaseProperty {
             this.indirectBuffer = a;
         }
         // indirectBuffer: IndirectBuffer, indirectDrawCountBuffer: StorageBuffer, maxDrawCount: number
+        // BUGFIX:: while input storage buffer for multi draw indirect, 
+        // igonre indirect type is either 'MULTI_DRAW_INDIRECT' or 'DRAW_INDIRECT'
         else if (
             a instanceof IndirectBuffer &&
-            a.getIndirectType() === 'MULTI_DRAW_INDIRECT' &&
+            (a.getIndirectType() === 'MULTI_DRAW_INDIRECT' || a.getIndirectType() === 'DRAW_INDIRECT') &&
             b instanceof StorageBuffer &&
             typeof c === 'number' &&
             d == undefined
@@ -189,7 +190,7 @@ class RenderProperty extends BaseProperty {
         // indirectBuffer: IndirectBuffer, indirectDrawCountBuffer: StorageBuffer, maxDrawCount: MaxDrawCountHandle
         else if (
             a instanceof IndirectBuffer &&
-            a.getIndirectType() === 'MULTI_DRAW_INDIRECT' &&
+            (a.getIndirectType() === 'MULTI_DRAW_INDIRECT' || a.getIndirectType() === 'DRAW_INDIRECT') &&
             b instanceof StorageBuffer &&
             typeof c === "function" &&
             c.length === 0 &&
